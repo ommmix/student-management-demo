@@ -19,14 +19,23 @@
 
     <h2>Student Records</h2>
 
+    <input
+        type="text"
+        id="search"
+        placeholder="Search by name, roll number or course..."
+        oninput="searchStudents()"
+    >
+
     <table border="1">
-        <tr>
-            <th>Name</th>
-            <th>Roll Number</th>
-            <th>Course</th>
-        </tr>
-        <tbody id="studentTable">
-        </tbody>
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Roll Number</th>
+                <th>Course</th>
+            </tr>
+        </thead>
+
+        <tbody id="studentTable"></tbody>
     </table>
 
     <script src="script.js"></script>
