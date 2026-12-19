@@ -1,3 +1,4 @@
+
 let students = [];
 
 function displayStudents(list = students) {
@@ -5,17 +6,26 @@ function displayStudents(list = students) {
     table.innerHTML = "";
 
     list.forEach(function(student) {
-        let row = table.insertRow();
+        const row = document.createElement("tr");
 
-        row.insertCell(0).innerText = student.name;
-        row.insertCell(1).innerText = student.roll;
-        row.insertCell(2).innerText = student.course;
+        const nameCell = row.insertCell(0);
+        const rollCell = row.insertCell(1);
+        const courseCell = row.insertCell(2);
+        const actionCell = row.insertCell(3);
 
-        let actionCell = row.insertCell(3);
-        let deleteButton = document.createElement("button");
+        nameCell.textContent = student.name;
+        rollCell.textContent = student.roll;
+        courseCell.textContent = student.course;
 
-        deleteButton.innerText = "Delete";
-        deleteButton.style.background = "#dc2626";
+        const deleteButton = document.createElement("button");
+
+        deleteButton.textContent = "Delete";
+        deleteButton.style.backgroundColor = "#dc2626";
+        deleteButton.style.color = "white";
+        deleteButton.style.padding = "9px 15px";
+        deleteButton.style.borderRadius = "6px";
+        deleteButton.style.border = "none";
+        deleteButton.style.cursor = "pointer";
 
         deleteButton.onclick = function() {
             deleteStudent(student.roll);
@@ -26,16 +36,16 @@ function displayStudents(list = students) {
 }
 
 function addStudent() {
-    let name = document.getElementById("name").value.trim();
-    let roll = document.getElementById("roll").value.trim();
-    let course = document.getElementById("course").value.trim();
+    const name = document.getElementById("name").value.trim();
+    const roll = document.getElementById("roll").value.trim();
+    const course = document.getElementById("course").value.trim();
 
     if (!name || !roll || !course) {
         alert("Please fill all fields!");
         return;
     }
 
-    if (students.some(student => student.roll === roll)) {
+    if (students.some(s => s.roll === roll)) {
         alert("Roll number already exists!");
         return;
     }
@@ -50,9 +60,9 @@ function addStudent() {
 }
 
 function searchStudents() {
-    let query = document.getElementById("search").value.toLowerCase();
+    const query = document.getElementById("search").value.toLowerCase();
 
-    let filteredStudents = students.filter(function(student) {
+    const filtered = students.filter(function(student) {
         return (
             student.name.toLowerCase().includes(query) ||
             student.roll.toLowerCase().includes(query) ||
@@ -60,16 +70,18 @@ function searchStudents() {
         );
     });
 
-    displayStudents(filteredStudents);
+    displayStudents(filtered);
 }
 
 function deleteStudent(roll) {
     if (confirm("Are you sure you want to delete this student?")) {
-        students = students.filter(student => student.roll !== roll);
+        students = students.filter(s => s.roll !== roll);
         searchStudents();
     }
 }
 
+
+  
     
 
 
